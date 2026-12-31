@@ -17,6 +17,10 @@ resource "fastly_service_vcl" "cdn" {
 
     weight = 100
   }
+  request_setting {
+    name      = "force-https"
+    force_ssl = true
+  }
 }
 
 resource "fastly_domain" "website" {
