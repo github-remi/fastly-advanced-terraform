@@ -1,3 +1,4 @@
+
 variable "service_name" {
   type    = string
   default = "remydevclass-cdn"
@@ -5,22 +6,17 @@ variable "service_name" {
 
 variable "domain_name" {
   type    = string
-  default = "remydevclass.com"
+  default = "fastly.remydevclass.com"
 }
 
 variable "origin_address" {
   type    = string
-  default = "18.209.45.68"
-}
-
-variable "origin_hostname" {
-  type    = string
-  default = "remydevclass.com"
+  default = "3.94.163.160"
 }
 
 variable "origin_port" {
   type    = number
-  default = 443
+  default = 80
 }
 
 variable "environment" {
