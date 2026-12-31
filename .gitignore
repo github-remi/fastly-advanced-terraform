@@ -15,3 +15,9 @@ crash.*.log
 
 # Ignore environment variable files
 .env
+
+# Terraform state backups
+*state*backup*.json
+
+# Keep the non-secret development configuration tracked
+!environments/dev.tfvars
