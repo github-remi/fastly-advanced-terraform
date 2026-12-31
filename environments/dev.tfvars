@@ -1,7 +1,6 @@
-service_name     = "remydevclass-cdn"
-domain_name      = "remydevclass.com"
-origin_address   = "18.209.45.68"
-origin_hostname  = "remydevclass.com"
-origin_port      = 443
-environment      = "dev"
-activate_service = false
+service_name      = "remydevclass-cdn"
+domain_name       = "fastly.remydevclass.com"
+origin_address    = "3.94.163.160"
+origin_port       = 80
+environment       = "dev"
+activate_service  = false
