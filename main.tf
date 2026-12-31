@@ -26,10 +26,6 @@ resource "fastly_domain" "website" {
 }
 
 resource "fastly_tls_subscription" "website_tls" {
-  domains               = [fastly_domain.website.fqdn]
+  domains               = [var.domain_name]
   certificate_authority = "certainly"
-
-  depends_on = [
-    fastly_domain.website
-  ]
 }

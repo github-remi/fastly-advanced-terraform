@@ -1,0 +1,255 @@
+{
+  "version": 4,
+  "terraform_version": "1.15.6",
+  "serial": 8,
+  "lineage": "dc3ade33-d04e-b216-ab00-4ec43af105ef",
+  "outputs": {
+    "fastly_domain": {
+      "value": "fastly.remydevclass.com",
+      "type": "string"
+    },
+    "fastly_service_id": {
+      "value": "0KK9F6xGNDrw1yBwGc1Ukt",
+      "type": "string"
+    },
+    "fastly_service_name": {
+      "value": "remydevclass-cdn-dev",
+      "type": "string"
+    },
+    "fastly_tls_dns_challenges": {
+      "value": [
+        {
+          "record_name": "_acme-challenge.fastly.remydevclass.com",
+          "record_type": "CNAME",
+          "record_value": "65z2jtx3vl3i1s17s5.fastly-validations.com"
+        }
+      ],
+      "type": [
+        "set",
+        [
+          "object",
+          {
+            "record_name": "string",
+            "record_type": "string",
+            "record_value": "string"
+          }
+        ]
+      ]
+    }
+  },
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "fastly_domain_v1",
+      "name": "website",
+      "provider": "provider[\"registry.terraform.io/fastly/fastly\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "description": "",
+            "domain_id": "xZ8YMGBkXudWvf0pTXmcwA",
+            "fqdn": "fastly.remydevclass.com",
+            "id": "xZ8YMGBkXudWvf0pTXmcwA",
+            "service_id": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjAifQ=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "fastly_service_vcl",
+      "name": "cdn",
+      "provider": "provider[\"registry.terraform.io/fastly/fastly\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "acl": [],
+            "activate": false,
+            "active_version": null,
+            "backend": [
+              {
+                "address": "3.94.163.160",
+                "auto_loadbalance": false,
+                "between_bytes_timeout": 10000,
+                "connect_timeout": 1000,
+                "error_threshold": 0,
+                "first_byte_timeout": 15000,
+                "healthcheck": "",
+                "iam_external_id": "",
+                "iam_product": "",
+                "iam_region": "",
+                "iam_role": "",
+                "iam_vendor": "",
+                "keepalive_time": 0,
+                "max_conn": 200,
+                "max_lifetime": 0,
+                "max_tls_version": "",
+                "max_use": 0,
+                "min_tls_version": "",
+                "name": "remigist-aws-nginx-origin",
+                "override_host": "fastly.remydevclass.com",
+                "port": 80,
+                "prefer_ipv6": false,
+                "request_condition": "",
+                "share_key": "",
+                "shield": "",
+                "ssl_ca_cert": "",
+                "ssl_cert_hostname": "",
+                "ssl_check_cert": true,
+                "ssl_ciphers": "",
+                "ssl_client_cert": "",
+                "ssl_client_key": "",
+                "ssl_enable_pq_kex": "default",
+                "ssl_sni_hostname": "",
+                "use_ssl": false,
+                "weight": 100
+              }
+            ],
+            "cache_setting": [],
+            "cloned_version": 1,
+            "comment": "RemyDevClass CDN - Managed by Terraform",
+            "condition": [],
+            "default_host": "",
+            "default_ttl": 3600,
+            "dictionary": [],
+            "director": [],
+            "domain": [],
+            "dynamicsnippet": [],
+            "force_destroy": false,
+            "force_refresh": false,
+            "gzip": [],
+            "header": [],
+            "healthcheck": [],
+            "http3": false,
+            "id": "0KK9F6xGNDrw1yBwGc1Ukt",
+            "image_optimizer_default_settings": [],
+            "imported": false,
+            "logging_bigquery": [],
+            "logging_blobstorage": [],
+            "logging_cloudfiles": [],
+            "logging_datadog": [],
+            "logging_digitalocean": [],
+            "logging_elasticsearch": [],
+            "logging_fos": [],
+            "logging_ftp": [],
+            "logging_gcs": [],
+            "logging_googlepubsub": [],
+            "logging_grafanacloudlogs": [],
+            "logging_heroku": [],
+            "logging_honeycomb": [],
+            "logging_https": [],
+            "logging_kafka": [],
+            "logging_kinesis": [],
+            "logging_logentries": [],
+            "logging_loggly": [],
+            "logging_logshuttle": [],
+            "logging_newrelic": [],
+            "logging_newrelicotlp": [],
+            "logging_openstack": [],
+            "logging_papertrail": [],
+            "logging_s3": [],
+            "logging_scalyr": [],
+            "logging_sftp": [],
+            "logging_splunk": [],
+            "logging_sumologic": [],
+            "logging_syslog": [],
+            "name": "remydevclass-cdn-dev",
+            "product_enablement": [],
+            "rate_limiter": [],
+            "request_setting": [],
+            "response_object": [],
+            "reuse": null,
+            "snippet": [],
+            "stage": false,
+            "staged_version": null,
+            "stale_if_error": false,
+            "stale_if_error_ttl": 43200,
+            "vcl": [],
+            "version_comment": null
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "backend"
+              }
+            ]
+          ],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "fastly_tls_subscription",
+      "name": "website_tls",
+      "provider": "provider[\"registry.terraform.io/fastly/fastly\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "certificate_authority": "certainly",
+            "certificate_id": "DMucWAdlNMknop9raFwqJ1",
+            "common_name": "fastly.remydevclass.com",
+            "configuration_id": "oCOv5djAdq54WQyff4J1Aw",
+            "created_at": "2026-12-28T23:47:07Z",
+            "domains": [
+              "fastly.remydevclass.com"
+            ],
+            "force_destroy": null,
+            "force_update": null,
+            "id": "wMaUQP8LFnKzJtaClr6MWw",
+            "managed_dns_challenge": {
+              "record_name": "_acme-challenge.fastly.remydevclass.com",
+              "record_type": "CNAME",
+              "record_value": "65z2jtx3vl3i1s17s5.fastly-validations.com"
+            },
+            "managed_dns_challenges": [
+              {
+                "record_name": "_acme-challenge.fastly.remydevclass.com",
+                "record_type": "CNAME",
+                "record_value": "65z2jtx3vl3i1s17s5.fastly-validations.com"
+              }
+            ],
+            "managed_http_challenges": [
+              {
+                "record_name": "fastly.remydevclass.com",
+                "record_type": "A",
+                "record_values": [
+                  "151.101.1.242",
+                  "151.101.129.242",
+                  "151.101.193.242",
+                  "151.101.65.242"
+                ]
+              },
+              {
+                "record_name": "fastly.remydevclass.com",
+                "record_type": "CNAME",
+                "record_values": [
+                  "f837d7.atlas.fastly.net"
+                ]
+              }
+            ],
+            "state": "issued",
+            "updated_at": "2026-12-31T03:45:20Z"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjAifQ==",
+          "dependencies": [
+            "fastly_domain.website",
+            "fastly_service_vcl.cdn"
+          ]
+        }
+      ]
+    }
+  ],
+  "check_results": null
+}
+
