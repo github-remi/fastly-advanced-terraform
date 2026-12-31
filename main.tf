@@ -5,11 +5,11 @@ resource "fastly_service_vcl" "cdn" {
   force_destroy = false
 
   backend {
-    name              = "remigist-aws-nginx-origin"
-    address           = var.origin_address
-    port              = var.origin_port
-    use_ssl           = false
-    override_host     = var.domain_name
+    name          = "remigist-aws-nginx-origin"
+    address       = var.origin_address
+    port          = var.origin_port
+    use_ssl       = false
+    override_host = var.domain_name
 
     connect_timeout       = 1000
     first_byte_timeout    = 15000

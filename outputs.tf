@@ -17,3 +17,8 @@ output "fastly_domain" {
   description = "Configured Fastly domain"
   value       = var.domain_name
 }
+
+output "fastly_tls_dns_challenges" {
+  description = "DNS records required to validate the Fastly-managed TLS certificate"
+  value       = fastly_tls_subscription.website_tls.managed_dns_challenges
+}
